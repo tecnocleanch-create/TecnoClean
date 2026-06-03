@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #0a0e1a; color: #e8eaf0; overflow-x: hidden; }
+
+  :root {
+    --cyan: #00e5ff;
+    --cyan-dim: #00b8cc;
+    --bg: #0a0e1a;
+    --bg2: #111626;
+    --bg3: #1a2035;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --border: rgba(0,229,255,0.15);
+  }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem; border-bottom: 0.5px solid var(--border);
+    background: rgba(10,14,26,0.92); position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; }
+  .logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: var(--cyan); color: #0a0e1a; font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.85rem; padding: 0.55rem 1.2rem;
+    border: none; border-radius: 6px; cursor: pointer; letter-spacing: 0.3px;
+  }
+
+  .hero {
+    min-height: 88vh; display: flex; align-items: center;
+    padding: 5rem 3rem 3rem; position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--cyan) 1px, transparent 1px), linear-gradient(90deg, var(--cyan) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; max-width: 650px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,229,255,0.08); border: 0.5px solid var(--border);
+    color: var(--cyan); font-size: 0.78rem; font-weight: 500; letter-spacing: 1px;
+    padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 2rem; text-transform: uppercase;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 5vw, 4rem); line-height: 1.05; margin-bottom: 1.5rem; letter-spacing: -1px; }
+  h1 .accent { color: var(--cyan); }
+  .hero-desc { font-size: 1.1rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--cyan); color: #0a0e1a; font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2rem;
+    border: none; border-radius: 8px; cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    background: transparent; color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 0.95rem; padding: 0.9rem 2rem;
+    border: 0.5px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .stats-bar {
+    display: flex; gap: 0; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);
+    background: var(--bg2);
+  }
+  .stat-item { flex: 1; padding: 1.8rem 2rem; border-right: 0.5px solid var(--border); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--cyan); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.5px; }
+
+  section { padding: 5rem 3rem; }
+  .section-tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+  h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.5px; margin-bottom: 1.2rem; }
+  .section-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 580px; font-weight: 300; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 2.5rem; position: relative; overflow: hidden;
+  }
+  .about-visual::before {
+    content: ''; position: absolute; top: -50%; right: -30%;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.05) 0%, transparent 70%);
+  }
+  .about-icon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: relative; }
+  .about-icon-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 10px; padding: 1.2rem; text-align: center;
+  }
+  .about-icon-card .icon-big { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+  .about-icon-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+  .values-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .value-item { display: flex; align-items: flex-start; gap: 0.8rem; }
+  .value-dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; margin-top: 0.45rem; flex-shrink: 0; }
+  .value-text strong { display: block; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .value-text span { font-size: 0.85rem; color: var(--muted); }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .service-card {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.8rem; transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .service-card:hover { border-color: rgba(0,229,255,0.4); transform: translateY(-4px); }
+  .service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; }
+  .service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  .team-section { background: var(--bg2); }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .team-card {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 1.8rem; text-align: center;
+  }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(0,229,255,0.05));
+    border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--cyan);
+    margin: 0 auto 1rem;
+  }
+  .team-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+  .team-card .role { font-size: 0.8rem; color: var(--cyan); margin-bottom: 0.7rem; font-weight: 500; }
+  .team-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  .contact-section { background: var(--bg); }
+  .contact-inner {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 3rem; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 900px;
+  }
+  .contact-info h2 { font-size: 1.8rem; }
+  .contact-info p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin: 1rem 0 2rem; font-weight: 300; }
+  .contact-detail { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+  .contact-detail span { color: var(--cyan); font-size: 1.1rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 8px; padding: 0.8rem 1rem; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; width: 100%;
+    outline: none; transition: border-color 0.2s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--cyan); }
+  .contact-form textarea { height: 100px; resize: none; }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--muted); }
+  .form-submit {
+    background: var(--cyan); color: #0a0e1a; font-family: 'DM Sans', sans-serif;
+    font-weight: 700; padding: 0.85rem; border: none; border-radius: 8px;
+    cursor: pointer; font-size: 0.95rem; width: 100%;
+  }
+
+  footer {
+    border-top: 0.5px solid var(--border); padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg); color: var(--muted); font-size: 0.82rem;
+  }
+  footer .logo-small { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--text); }
+  footer .logo-small span { color: var(--cyan); }
+
+  @media (max-width: 720px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero, section { padding: 3rem 1.5rem; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .services-grid, .team-grid { grid-template-columns: 1fr; }
+    .stats-bar { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 0.5px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tecno<span>Clean</span></div>
+  <ul class="nav-links">
+    <li><a href="#quienes-somos">Quiénes somos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contactanos</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Especialistas en equipos informáticos</div>
+    <h1>Tu equipo en<br><span class="accent">las mejores</span><br>manos</h1>
+    <p class="hero-desc">Armamos, reparamos y actualizamos equipos informáticos con precisión técnica y compromiso real. Más de una década resolviendo problemas tecnológicos en Buenos Aires.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver nuestros servicios</button>
+      <button class="btn-outline" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Solicitar presupuesto</button>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">+10</div><div class="stat-label">Años de experiencia</div></div>
+  <div class="stat-item"><div class="stat-num">+500</div><div class="stat-label">Equipos reparados</div></div>
+  <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Clientes satisfechos</div></div>
+  <div class="stat-item"><div class="stat-num">24hs</div><div class="stat-label">Tiempo de respuesta</div></div>
+</div>
+
+<section id="quienes-somos">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag">Quiénes somos</div>
+      <h2>Tecnología con experiencia real</h2>
+      <p class="section-desc">Somos un equipo de técnicos apasionados por la informática, dedicados a mantener tus equipos funcionando al máximo. Trabajamos tanto con particulares como con empresas, brindando soluciones rápidas, confiables y transparentes.</p>
+      <div class="values-list">
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div class="value-text">
+            <strong>Diagnóstico honesto</strong>
+            <span>Te explicamos el problema sin vueltas y te damos el mejor camino posible.</span>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div class="value-text">
+            <strong>Piezas de calidad</strong>
+            <span>Usamos componentes confiables y garantizamos cada trabajo que hacemos.</span>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div class="value-text">
+            <strong>Atención personalizada</strong>
+            <span>Cada equipo y cada cliente son únicos. No somos un call center.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-icon-grid">
+        <div class="about-icon-card"><span class="icon-big">🔧</span><p>Reparación de hardware</p></div>
+        <div class="about-icon-card"><span class="icon-big">💻</span><p>Armado de PC a medida</p></div>
+        <div class="about-icon-card"><span class="icon-big">⚡</span><p>Actualizaciones y upgrades</p></div>
+        <div class="about-icon-card"><span class="icon-big">🛡️</span><p>Limpieza y mantenimiento</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" style="background: var(--bg2);">
+  <div class="section-tag">Servicios</div>
+  <h2>¿Qué hacemos?</h2>
+  <p class="section-desc">Desde una simple limpieza hasta el armado completo de una workstation, tenemos la solución para cada necesidad.</p>
+  <div class="services-grid">
+    <div class="service-card"><span class="service-icon">🖥️</span><h3>Armado de equipos</h3><p>Construimos tu PC desde cero, adaptada a tu uso y presupuesto: gaming, trabajo, edición o uso general.</p></div>
+    <div class="service-card"><span class="service-icon">🔩</span><h3>Reparación de hardware</h3><p>Diagnóstico y reparación de motherboards, fuentes, placas de video, discos, memorias y más.</p></div>
+    <div class="service-card"><span class="service-icon">🚀</span><h3>Actualización y upgrade</h3><p>Le damos nueva vida a tu equipo cambiando procesador, RAM, almacenamiento SSD o placa de video.</p></div>
+    <div class="service-card"><span class="service-icon">🧹</span><h3>Limpieza profunda</h3><p>Limpieza completa de polvo, cambio de pasta térmica y revisión general para mejorar temperaturas y rendimiento.</p></div>
+    <div class="service-card"><span class="service-icon">💾</span><h3>Recuperación de datos</h3><p>Recuperamos archivos de discos dañados, formateados o con fallas mecánicas.</p></div>
+    <div class="service-card"><span class="service-icon">🏢</span><h3>Servicio para empresas</h3><p>Mantenimiento preventivo y correctivo de flotas de equipos para pequeñas y medianas empresas.</p></div>
+  </div>
+</section>
+
+<section id="equipo" class="team-section">
+  <div class="section-tag">Nuestro equipo</div>
+  <h2>Las personas detrás de TecnoClean</h2>
+  <p class="section-desc">Un grupo de técnicos comprometidos que ponen el conocimiento y la dedicación en cada trabajo.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">TC</div>
+      <h3>Técnico Principal</h3>
+      <div class="role">Hardware & Diagnóstico</div>
+      <p>Más de 10 años de experiencia en reparación y armado de equipos de toda escala.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">SO</div>
+      <h3>Especialista en Software</h3>
+      <div class="role">Sistemas & Redes</div>
+      <p>Configuración de sistemas operativos, redes locales y soluciones de almacenamiento.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">AT</div>
+      <h3>Atención al Cliente</h3>
+      <div class="role">Logística & Presupuestos</div>
+      <p>Coordinación de turnos, seguimiento de trabajos y comunicación directa con cada cliente.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact-section">
+  <div class="section-tag">Contacto</div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>¿Necesitás ayuda con tu equipo?</h2>
+      <p>Escribinos o visitanos. Hacemos diagnóstico sin costo y te damos presupuesto sin compromiso.</p>
+      <div class="contact-detail"><span>📍</span> Buenos Aires, Argentina</div>
+      <div class="contact-detail"><span>📞</span> +54 11 XXXX-XXXX</div>
+      <div class="contact-detail"><span>✉️</span> contacto@tecnoclean.com.ar</div>
+      <div class="contact-detail"><span>🕐</span> Lun a Vie 9:00 – 19:00</div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Tu nombre" />
+      <input type="email" placeholder="Tu email" />
+      <input type="text" placeholder="¿Qué necesitás?" />
+      <textarea placeholder="Contanos más sobre tu equipo o consulta..."></textarea>
+      <button class="form-submit">Enviar consulta</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-small">Tecno<span>Clean</span></div>
+  <span>© 2025 TecnoClean · Todos los derechos reservados</span>
+  <span>Buenos Aires, Argentina</span>
+</footer>
+
+</body>
+</html>
